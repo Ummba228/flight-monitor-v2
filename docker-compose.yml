@@ -1,0 +1,12 @@
+services:
+  flight-monitor:
+    build: .
+    container_name: flight-monitor-v2
+    env_file:
+      - .env
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./cache:/app/cache
+      - ./logs:/app/logs
