@@ -112,7 +112,50 @@ flight-monitor-v2/
 
 ## База данных (4 связанные таблицы)
 
-- `zones` — географические зоны мониторинга.
-- `snapshots` — история снимков OpenSky (`zone_id` → `zones.id`).
-- `aircraft_states` — конкретные самолёты внутри снимка (`snapshot_id` → `snapshots.id`).
-- `airports` — справочник аэропортов (`zone_id` → `zones.id`).
+```mermaid
+erDiagram
+    zones ||--o{ snapshots : "has"
+    snapshots ||--o{ aircraft_states : "contains"
+    zones ||--o{ airports : "includes"
+
+    zones {
+        INTEGER id PK
+        TEXT name UK
+        REAL lamin
+        REAL lomin
+        REAL lamax
+        REAL lomax
+        TEXT notes
+    }
+
+    snapshots {
+        INTEGER id PK
+        INTEGER zone_id FK
+        INTEGER timestamp
+        INTEGER aircraft_count
+    }
+
+    aircraft_states {
+        INTEGER id PK
+        INTEGER snapshot_id FK
+        TEXT icao24
+        TEXT callsign
+        TEXT origin_country
+        REAL latitude
+        REAL longitude
+        REAL baro_altitude
+        INTEGER on_ground
+        REAL velocity
+    }
+
+    airports {
+        TEXT ident PK
+        INTEGER zone_id FK
+        TEXT name
+        TEXT type
+        TEXT municipality
+        TEXT country
+        REAL latitude
+        REAL longitude
+    }
+```
