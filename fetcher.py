@@ -3,6 +3,9 @@ import hashlib
 from pathlib import Path
 import requests
 
+# fetcher.py ничего не знает про самолёты и аэропорты. Если нужно добавить 3-й источник, его не придётся менять.
+
+
 # Папка для сохранения кэша на диске
 CACHE_DIR = Path("cache")
 

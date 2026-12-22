@@ -3,6 +3,8 @@ import io
 import json
 from fetcher import fetch_text
 
+# parsers.py ничего не знает про таймауты и кэш. Он просто получает строку и превращает её в удобные словари.
+
 OPENSKY_URL = "https://opensky-network.org/api/states/all"
 AIRPORTS_CSV_URL = "https://davidmegginson.github.io/ourairports-data/airports.csv"
 
