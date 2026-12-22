@@ -1,0 +1,28 @@
+{
+  "opensky_url": "https://opensky-network.org/api/states/all",
+  //opensky_url — адрес API OpenSky Network (текущие координаты самолётов).
+  "airports_csv_url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+  //airports_csv_url — прямая ссылка на CSV-таблицу аэропортов OurAirports.
+  "db_path": "data/flights.db",
+  //db_path: "data/flights.db" — где лежит файл базы данных SQLite.
+  "cache_dir": "cache",
+  //cache_dir: "cache" — папка для временного кэша скачанных ответов
+  "reports_dir": "reports",
+  //reports_dir: "reports" — папка, куда сохраняются 3 графика .png.
+  "log_file": "logs/app.log",
+  //log_file: "logs/app.log" — файл, куда записывается журнал работы (логи).
+  "log_level": "INFO",
+  //log_level: "INFO" — уровень подробности логов (INFO — обычные события и ошибки; если поставить ERROR — будут писаться только ошибки).
+  "http_timeout": 15,
+  //http_timeout: 15 — ждать ответ от сервера максимум 15 секунд, потом считать ошибкой.
+  "http_retries": 3,
+  //http_retries: 3 — сделать максимум 3 попытки запроса при сбое сети.
+  "http_backoff": 2.0,
+  //http_backoff: 2 — базовая пауза 2 секунды между повторами (умножается на номер попытки: 2 сек, 4 сек...).
+  "cache_ttl_flights": 60,
+  //cache_ttl_flights: 60 — сколько секунд кэш самолётов считается свежим (60 сек = 1 минута).
+  "cache_ttl_airports": 86400,
+  //cache_ttl_airports: 86400 — сколько секунд кэш аэропортов считается свежим (86400 сек = 24 часа).
+  "rolling_window": 3
+  //rolling_window: 3 — сколько последних снимков брать для расчёта скользящего среднего в pandas.
+}
