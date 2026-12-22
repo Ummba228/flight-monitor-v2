@@ -15,3 +15,13 @@
     aircraft_states — самолёты, пойманные в конкретном снимке. Связана с snapshots через snapshot_id.
 
     airports — аэропорты из OurAirports CSV. Связана с zones через zone_id (если аэропорт попадает внутрь квадрата зоны).
+
+
+main.py
+  ├── 1. apply_migrations() из db.py
+  │       └── читает migrations/001_initial.sql, 002_...sql → создаёт/обновляет таблицы в data/flights.db
+  ├── 2. get_or_create_zone() из db.py → получает zone_id из таблицы zones
+  ├── 3. parse_opensky_states() из parsers.py → save_snapshot() из db.py
+  │       └── пишет 1 строку в snapshots и N строк в aircraft_states
+  └── 4. parse_airports_csv() из parsers.py → save_airports() из db.py
+          └── пишет аэропорты в airports и ставит zone_id тем, кто внутри квадрата

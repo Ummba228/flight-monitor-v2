@@ -1,0 +1,42 @@
+init — применить миграции и подготовить базу данных.
+
+add-zone — добавить новую географическую зону мониторинга.
+
+list-zones — вывести список всех зон из базы и статистику по таблицам.
+
+collect — скачать данные OpenSky (и аэропорты OurAirports) для зоны и сохранить в БД.
+
+report — запустить анализ в pandas и построить 3 графика в matplotlib.
+
+export — выгрузить таблицу снимков snapshots в CSV-файл.
+
+
+одкоманда (subcommand) — конкретное действие после имени файла. Пример: в команде git commit слово git — программа, commit — подкоманда.
+
+
+
+Терминал (пользователь)
+   │  python cli.py <команда> [флаги]
+   ▼
+cli.py (argparse выбирает нужную функцию cmd_*)
+   ├── init / add-zone / list-zones ──► db.py (SQLite + миграции)
+   ├── collect ───────────────────────► parsers.py (+ fetcher.py) ──► db.py
+   ├── report ────────────────────────► analysis.py (pandas + matplotlib) ──► reports/*.png
+   └── export ────────────────────────► db.py ──► exports/snapshots.csv
+
+
+
+
+Задание 4 добавляет пульт управления проектом через терминал (cli.py)
+
+python cli.py init — создаёт/обновляет таблицы в базе (запускает миграции).
+
+python cli.py add-zone ... — добавляет новый квадрат карты для отслеживания.
+
+python cli.py list-zones — показывает все зоны и количество строк в базе.
+
+python cli.py collect ... — скачивает свежие самолёты и аэропорты и сохраняет в базу.
+
+python cli.py report — запускает анализ pandas и перерисовывает 3 графика в reports/.
+
+python cli.py export ... — выгружает историю снимков из базы в обычный файл snapshots.csv (для Excel).
